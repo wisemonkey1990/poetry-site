@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "magpie-image": {
+      "type": "http",
+      "url": "https://magpie.saw1990.heiyu.space/mcp/magpie/image"
+    }
+  }
+}
