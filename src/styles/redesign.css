@@ -257,7 +257,8 @@ html[data-time="night"] .toast { background: rgba(236, 227, 203, .95); color: #1
 @media (max-width: 720px) {
   .site-header { position: sticky; }
   .header-inner { gap: 4px; }
-  .theme-toggle { margin-left: auto; width: 36px; height: 36px; }
+  .music-toggle { margin-left: auto; width: 36px; height: 36px; }
+  .theme-toggle { margin-left: 4px; width: 36px; height: 36px; }
   .mobile-nav { position: absolute; left: 0; right: 0; top: 100%; display: grid; counter-reset: nav; visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; padding: 6px 22px 18px; background: var(--paper-light); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px rgba(30, 22, 14, .18); transition: opacity .3s, transform .4s var(--ease-out), visibility .3s; }
   html[data-time="night"] .mobile-nav { background: var(--paper-light); }
   .mobile-nav.open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; padding: 6px 22px 18px; }
