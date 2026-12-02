@@ -24,7 +24,7 @@ export function initializeBackgroundMusic() {
 
   // 按钮由页眉（app-shell）渲染；用事件委托，页眉重绘后依然有效
   document.addEventListener("click", (event) => {
-    if (event.target.closest?.(".music-toggle")) toggleMusic();
+    if (/** @type {Element} */ (event.target).closest?.(".music-toggle")) toggleMusic();
   });
   document.body.append(audio);
 
