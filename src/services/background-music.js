@@ -1,9 +1,7 @@
-import { html, setHtml } from "../utils/html.js";
 const STORAGE_KEY = "shijing_background_music";
 const AUDIO_PATH = "audio/shijing-background-loop.mp3";
 
 let audio;
-let button;
 let enabled = safeReadStorage(STORAGE_KEY) === "playing";
 
 function safeReadStorage(key) {
@@ -24,14 +22,11 @@ export function initializeBackgroundMusic() {
   audio.volume = 0.24;
   audio.setAttribute("aria-hidden", "true");
 
-  button = document.createElement("button");
-  button.type = "button";
-  button.className = "music-toggle";
-  setHtml(button, html`
-    <span class="music-disc" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="music-label">清音</span>`);
-  button.addEventListener("click", toggleMusic);
-  document.body.append(audio, button);
+  // 按钮由页眉（app-shell）渲染；用事件委托，页眉重绘后依然有效
+  document.addEventListener("click", (event) => {
+    if (event.target.closest?.(".music-toggle")) toggleMusic();
+  });
+  document.body.append(audio);
 
   audio.addEventListener("play", () => updateMusicButton());
   audio.addEventListener("pause", () => updateMusicButton());
@@ -73,6 +68,7 @@ function startAfterInteraction(event) {
 }
 
 function updateMusicButton(forcedState) {
+  const button = document.getElementById("musicToggle");
   if (!button || !audio) return;
   const state = forcedState || (audio.paused ? (enabled ? "pending" : "paused") : "playing");
   button.dataset.state = state;

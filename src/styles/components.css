@@ -61,13 +61,12 @@
 .footer-divider { color: rgba(159,47,36,.42); }
 
 .music-toggle {
-  position: fixed; z-index: 180; right: 24px; bottom: 24px;
-  display: inline-flex; min-width: 78px; height: 42px; align-items: center; justify-content: center; gap: 9px;
-  padding: 0 14px; border: 1px solid rgba(92,72,45,.28); border-radius: 999px;
-  color: var(--ink-soft); background: rgba(247,242,230,.9); box-shadow: 0 8px 24px rgba(58,45,30,.13);
-  backdrop-filter: blur(12px); transition: color 140ms ease, border-color 140ms ease, transform 140ms ease, background 140ms ease;
+  position: relative; display: grid; flex: 0 0 auto; width: 38px; height: 38px; place-items: center; margin-left: 8px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink-soft);
+  background: color-mix(in srgb, var(--paper-light) 60%, transparent); cursor: pointer;
+  transition: color .3s, border-color .3s, transform .3s, background .3s;
 }
-.music-toggle:hover { border-color: rgba(159,47,36,.48); color: var(--vermilion); transform: translateY(-2px); }
+.music-toggle:hover { border-color: var(--vermilion); color: var(--vermilion); }
 .music-toggle:focus-visible { outline: 2px solid rgba(159,47,36,.55); outline-offset: 3px; }
 .music-disc { position: relative; display: flex; width: 19px; height: 18px; align-items: end; justify-content: center; gap: 2px; }
 .music-disc i { display: block; width: 2px; height: 6px; border-radius: 2px; background: currentColor; transform-origin: center bottom; }
@@ -79,7 +78,6 @@
 .music-toggle.is-playing .music-disc i:nth-child(3) { animation-delay: -.2s; }
 .music-toggle[data-state="pending"] .music-disc { opacity: .56; }
 .music-toggle[data-state="error"] { opacity: .56; cursor: not-allowed; }
-.music-label { font-size: .76rem; letter-spacing: .16em; }
 @keyframes musicWave { from { transform: scaleY(.48); } to { transform: scaleY(1); } }
 
 
@@ -437,8 +435,6 @@ mark { padding: 0 2px; color: var(--vermilion); background: rgba(159,47,36,.12);
 @media (max-width: 480px) {
   .header-inner { min-height: 62px; }
   .logo-note { display: none; }
-  .music-toggle { right: 14px; bottom: 14px; min-width: 46px; width: 46px; padding: 0; }
-  .music-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hero-copy { padding: 48px 22px 130px; }
   .hero-figure { right: -8%; width: 68%; height: 54%; opacity: .24; }
   .hero-seal { z-index: 3; }

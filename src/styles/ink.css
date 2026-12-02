@@ -163,9 +163,8 @@ html[data-time="night"] .dock-btn.active, html[data-time="night"] .dock-btn.favo
 .site-main:has(.reading-dock) { padding-bottom: 120px; }
 .site-main:has(.reading-dock) ~ .site-footer { padding-bottom: 96px; }
 
-/* 工具栏占了屏幕底部：提示条、背景音乐按钮让开 */
+/* 工具栏占了屏幕底部：提示条让开 */
 .app-shell:has(.reading-dock) .toast { bottom: 96px; }
-body:has(.reading-dock) .music-toggle { bottom: 92px; }
 
 /* 翻篇：屏幕两侧的竖写书签 */
 .page-turn-label { display: none; }
@@ -245,7 +244,6 @@ body:has(.reading-dock) .music-toggle { bottom: 92px; }
   .reading-dock .font-size-ctl { flex: 2 1 0; justify-content: center; }
   .reading-dock .font-size-ctl .dock-btn { flex: 0 0 auto; padding: 6px 14px; }
   .site-main:has(.reading-dock) { padding-bottom: 100px; }
-  body:has(.reading-dock) .music-toggle { top: 74px; bottom: auto; right: 10px; transform: scale(.85); }
   .app-shell:has(.reading-dock) .toast { bottom: 140px; }
   .note-pop { left: 12px !important; right: 12px; top: auto !important; bottom: calc(86px + env(safe-area-inset-bottom)); width: auto; }
 }
@@ -383,10 +381,10 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
   .app-shell:has(.stage) .nav-link::after { left: auto; right: -2px; top: 50%; bottom: auto; width: 2px !important; height: 0; translate: 0 -50%; transform: none; transition: height .3s; }
   .app-shell:has(.stage) .nav-link:hover::after { height: 26px; }
   .app-shell:has(.stage) .theme-toggle { margin: 0; }
+  .app-shell:has(.stage) .music-toggle { margin: 0 0 12px; }
   .app-shell:has(.stage) .site-main { padding-right: var(--rail); }
   .app-shell:has(.stage) .stage { width: calc(100vw - var(--rail)); margin-left: calc(50% - 50vw + var(--rail) / 2); margin-top: 0; }
   .app-shell:has(.stage) .site-footer { padding-right: var(--rail); }
-  body:has(.stage) .music-toggle { right: calc(78px + 22px); }
   .app-shell:has(.stage) .stage-time { top: 30px; }
   .app-shell:has(.stage) .stage { --rail: 0px; }
 }
@@ -406,7 +404,6 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
   .tab-link.active b, .tab-night[aria-pressed="true"] b { color: #ec7a64; }
   .app-shell:not(:has(.reading-dock)) .site-main { padding-bottom: 100px; }
   .app-shell:not(:has(.reading-dock)) .site-footer { padding-bottom: 96px; }
-  body:not(:has(.reading-dock)) .music-toggle { bottom: calc(82px + env(safe-area-inset-bottom)); }
   .app-shell:not(:has(.reading-dock)) .toast { bottom: 90px; }
 }
 
@@ -429,7 +426,6 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
   .stage-desc { margin: 8px 0 14px; font-size: .86rem; line-height: 1.9; }
   .stage-actions .btn { flex: 1 1 0; min-height: 44px; padding-inline: 10px; letter-spacing: .14em; }
   .stage-time { left: 12px; top: 74px; padding: 3px; }
-  body:has(.stage) .music-toggle { top: 76px; bottom: auto; left: 150px; right: auto; height: 36px; width: 36px; min-width: 36px; }
   .stage-time button { width: 28px; height: 28px; font-size: .9rem; }
   .stage-cue { display: none; }
 }
