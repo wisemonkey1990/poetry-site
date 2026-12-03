@@ -366,8 +366,8 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
 .unroll { margin-top: 70px; }
 @media (max-width: 720px) { .unroll { margin-top: 40px; } }
 
-/* 宽屏首页：导航收成右侧一条竖栏 */
-@media (min-width: 1100px) {
+/* 宽屏首页：导航收成右侧一条竖栏（屏幕太矮时放不下，回退到顶部页眉） */
+@media (min-width: 1100px) and (min-height: 780px) {
   .app-shell:has(.stage) { --rail: 78px; }
   .app-shell:has(.stage) .site-header {
     position: fixed; inset: 0 0 0 auto; width: var(--rail); border-bottom: 0; border-left: 1px solid color-mix(in srgb, var(--stage-ink) 14%, transparent);
