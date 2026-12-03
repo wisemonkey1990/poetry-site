@@ -343,7 +343,7 @@ html[data-time="night"] .stage-kicker { color: #e8a08f; }
 html[data-time="night"] .stage .btn-outline { border-color: rgba(241, 231, 201, .4); color: var(--stage-ink); background: rgba(241, 231, 201, .06); }
 .btn-primary { box-shadow: 0 8px 22px rgba(159, 47, 36, .28), inset 0 1px 0 rgba(255, 255, 255, .22); }
 
-.stage-time { position: absolute; z-index: 5; left: max(24px, calc(5vw - 6px)); top: 84px; display: flex; gap: 4px; padding: 4px; border: 1px solid color-mix(in srgb, var(--stage-ink) 16%, transparent); border-radius: 30px; background: color-mix(in srgb, var(--sky-1) 55%, transparent); backdrop-filter: blur(8px); animation: rise 1s var(--ease-out) 2.2s backwards; }
+.stage-time { position: absolute; z-index: 5; right: max(24px, calc(5vw - 6px)); bottom: 5%; display: flex; gap: 4px; padding: 4px; border: 1px solid color-mix(in srgb, var(--stage-ink) 16%, transparent); border-radius: 30px; background: color-mix(in srgb, var(--sky-1) 55%, transparent); backdrop-filter: blur(8px); animation: rise 1s var(--ease-out) 2.2s backwards; }
 .stage-time button { width: 32px; height: 32px; border-radius: 50%; color: var(--stage-soft); font-family: var(--font-brush); font-size: 1rem; transition: color .3s, background .3s; }
 .stage-time button:hover { color: var(--vermilion); }
 .stage-time button[aria-pressed="true"] { color: #fff7ea; background: var(--vermilion); }
@@ -385,7 +385,6 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
   .app-shell:has(.stage) .site-main { padding-right: var(--rail); }
   .app-shell:has(.stage) .stage { width: calc(100vw - var(--rail)); margin-left: calc(50% - 50vw + var(--rail) / 2); margin-top: 0; }
   .app-shell:has(.stage) .site-footer { padding-right: var(--rail); }
-  .app-shell:has(.stage) .stage-time { top: 30px; }
   .app-shell:has(.stage) .stage { --rail: 0px; }
 }
 
@@ -425,7 +424,7 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
   .stage-copy { left: 14px; right: 14px; bottom: 92px; width: auto; padding: 18px 18px 16px; background: color-mix(in srgb, var(--sky-2) 86%, transparent); box-shadow: 0 0 30px 18px color-mix(in srgb, var(--sky-2) 80%, transparent); }
   .stage-desc { margin: 8px 0 14px; font-size: .86rem; line-height: 1.9; }
   .stage-actions .btn { flex: 1 1 0; min-height: 44px; padding-inline: 10px; letter-spacing: .14em; }
-  .stage-time { left: 12px; top: 74px; padding: 3px; }
+  .stage-time { left: 12px; right: auto; top: 74px; bottom: auto; padding: 3px; }
   .stage-time button { width: 28px; height: 28px; font-size: .9rem; }
   .stage-cue { display: none; }
 }
