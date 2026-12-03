@@ -58,10 +58,11 @@ body { overflow-x: clip; transition: background-color .6s ease; }
 .header-inner { gap: 10px; }
 .site-nav { margin-left: auto; }
 .logo-seal { transition: transform .5s var(--ease-out), background .3s, color .3s; }
-.logo:hover .logo-seal { color: #fff7ea; background: var(--vermilion); transform: rotate(-6deg) scale(1.06); }
+@media (hover: hover) { .logo:hover .logo-seal { color: #fff7ea; background: var(--vermilion); transform: rotate(-6deg) scale(1.06); } }
 .nav-link { font-size: .92rem; letter-spacing: .22em; }
 .nav-link::after { height: 2px; bottom: 2px; border-radius: 2px; background: radial-gradient(ellipse at center, var(--vermilion) 30%, transparent 75%); }
-.nav-link:hover::after, .nav-link.active::after { width: 30px; }
+.nav-link.active::after { width: 30px; }
+@media (hover: hover) { .nav-link:hover::after { width: 30px; } }
 .theme-toggle {
   position: relative; display: grid; flex: 0 0 auto; width: 38px; height: 38px; place-items: center; margin-left: 8px;
   border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink-soft); background: color-mix(in srgb, var(--paper-light) 60%, transparent);
@@ -70,8 +71,8 @@ body { overflow-x: clip; transition: background-color .6s ease; }
 .theme-toggle .theme-glyph::before { content: "夜"; }
 .theme-toggle[aria-pressed="true"] .theme-glyph::before { content: "昼"; }
 .theme-toggle::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px dashed transparent; transition: border-color .3s, transform 1.2s var(--ease-out); }
-.theme-toggle:hover { color: var(--vermilion); border-color: var(--vermilion); transform: rotate(-12deg); }
-.theme-toggle:hover::after { border-color: rgba(159, 47, 36, .35); transform: rotate(90deg); }
+@media (hover: hover) { .theme-toggle:hover { color: var(--vermilion); border-color: var(--vermilion); transform: rotate(-12deg); } }
+@media (hover: hover) { .theme-toggle:hover::after { border-color: rgba(159, 47, 36, .35); transform: rotate(90deg); } }
 /* 阅读进度：页眉下缘的一线朱砂，随页面滚动展开 */
 @supports (animation-timeline: scroll()) {
   .site-header::after { transform-origin: 0 50%; animation: readProgress linear both; animation-timeline: scroll(root); opacity: .85; background: linear-gradient(90deg, rgba(159, 47, 36, .2), var(--vermilion)); }
@@ -141,21 +142,21 @@ body { overflow-x: clip; transition: background-color .6s ease; }
 }
 .realm::before, .realm::after { content: ""; position: absolute; left: -6px; right: -6px; height: 16px; background: var(--lacquer); }
 .realm::before { top: 0; } .realm::after { bottom: 0; }
-.realm:hover { flex-grow: 1.35; transform: translateY(-8px); box-shadow: 0 36px 70px rgba(50, 36, 18, .2), inset 0 0 0 1px rgba(159, 47, 36, .3); }
+@media (hover: hover) { .realm:hover { flex-grow: 1.35; transform: translateY(-8px); box-shadow: 0 36px 70px rgba(50, 36, 18, .2), inset 0 0 0 1px rgba(159, 47, 36, .3); } }
 .realm-glyph {
   position: relative; display: block; margin: 8px 0 14px; color: var(--vermilion); font-family: var(--font-display);
   font-size: clamp(6rem, 10vw, 8.6rem); line-height: 1; transition: transform .8s var(--ease-out), text-shadow .8s;
 }
 .realm-glyph::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 0; height: 2px; translate: -50% 0; background: var(--vermilion); transition: width .7s var(--ease-out); }
-.realm:hover .realm-glyph { transform: scale(1.06); text-shadow: 0 14px 30px rgba(159, 47, 36, .25); }
-.realm:hover .realm-glyph::after { width: 60px; }
+@media (hover: hover) { .realm:hover .realm-glyph { transform: scale(1.06); text-shadow: 0 14px 30px rgba(159, 47, 36, .25); } }
+@media (hover: hover) { .realm:hover .realm-glyph::after { width: 60px; } }
 .realm-line { color: var(--ink-muted); font-size: .78rem; letter-spacing: .5em; }
 .realm-name { margin-top: 18px; color: var(--ink-strong); font-size: 1.5rem; font-weight: 400; letter-spacing: .3em; }
 .realm-name small { display: block; margin-top: 2px; color: var(--vermilion); font-size: .76rem; letter-spacing: .2em; }
 .realm-note { max-width: 17em; margin: 14px auto 0; color: var(--ink-soft); font-size: .86rem; line-height: 2; }
 .realm-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: auto; padding-top: 24px; }
 .realm-links a { padding: 5px 16px; border: 1px solid rgba(159, 47, 36, .35); border-radius: 20px; color: var(--vermilion); font-size: .84rem; letter-spacing: .2em; transition: background .3s, color .3s; }
-.realm-links a:hover { color: #fff7ea; background: var(--vermilion); }
+@media (hover: hover) { .realm-links a:hover { color: #fff7ea; background: var(--vermilion); } }
 
 /* =====================================================================
    第四幕：名句长廊（缓慢横移，悬停暂停）
@@ -165,12 +166,13 @@ body { overflow-x: clip; transition: background-color .6s ease; }
 .gallery::before { left: 0; background: linear-gradient(90deg, var(--paper), transparent); }
 .gallery::after { right: 0; background: linear-gradient(-90deg, var(--paper), transparent); }
 .gallery-track { display: flex; width: max-content; animation: marquee 70s linear infinite; }
-.gallery:hover .gallery-track, .gallery:focus-within .gallery-track { animation-play-state: paused; }
+.gallery:focus-within .gallery-track { animation-play-state: paused; }
+@media (hover: hover) { .gallery:hover .gallery-track { animation-play-state: paused; } }
 .gallery-row { display: flex; flex: 0 0 auto; }
 .gallery-row > * { display: inline-flex; align-items: baseline; gap: 10px; padding: 0 44px; color: var(--ink-strong); font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.9rem); letter-spacing: .2em; white-space: nowrap; transition: color .3s; }
 .gallery-row > *::after { content: "◆"; margin-left: 44px; color: var(--vermilion); font-size: .5em; opacity: .55; }
 .gallery-row small { color: var(--ink-muted); font-size: .5em; letter-spacing: .1em; }
-.gallery-row a:hover { color: var(--vermilion); }
+@media (hover: hover) { .gallery-row a:hover { color: var(--vermilion); } }
 
 /* 篇目 */
 .catalog .section-heading { align-items: end; margin-bottom: 26px; }
@@ -180,11 +182,13 @@ body { overflow-x: clip; transition: background-color .6s ease; }
 .home-category-list { gap: 14px; }
 .home-cat-group { position: relative; border-radius: 3px; background: linear-gradient(100deg, color-mix(in srgb, var(--paper-light) 90%, transparent), color-mix(in srgb, var(--paper-deep) 45%, transparent)); transition: box-shadow .4s, transform .4s var(--ease-out), border-color .3s; }
 .home-cat-group::before { content: attr(data-glyph); position: absolute; right: 70px; top: -26px; color: rgba(159, 47, 36, .06); font-family: var(--font-display); font-size: 9rem; line-height: 1; pointer-events: none; transition: color .4s, transform .6s var(--ease-out); }
-.home-cat-group:hover { border-color: rgba(159, 47, 36, .38); transform: translateY(-2px); }
-.home-cat-group:hover::before, .home-cat-group[open]::before { color: rgba(159, 47, 36, .1); transform: translateX(-10px); }
+@media (hover: hover) { .home-cat-group:hover { border-color: rgba(159, 47, 36, .38); transform: translateY(-2px); } }
+.home-cat-group[open]::before { color: rgba(159, 47, 36, .1); transform: translateX(-10px); }
+@media (hover: hover) { .home-cat-group:hover::before { color: rgba(159, 47, 36, .1); transform: translateX(-10px); } }
 .home-cat-summary { padding: 22px 28px; grid-template-columns: 56px 1fr auto auto; position: relative; }
 .category-glyph { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(159, 47, 36, .5); font-size: 1.45rem; transition: background .3s, color .3s; }
-.home-cat-group[open] .category-glyph, .home-cat-group:hover .category-glyph { color: #fff7ea; background: var(--vermilion); }
+.home-cat-group[open] .category-glyph { color: #fff7ea; background: var(--vermilion); }
+@media (hover: hover) { .home-cat-group:hover .category-glyph { color: #fff7ea; background: var(--vermilion); } }
 .home-cat-name h3 { font-size: 1.24rem; letter-spacing: .22em; }
 .home-cat-poems { padding-left: 100px; }
 .home-poem-link { border-bottom-style: solid; border-bottom-color: color-mix(in srgb, var(--line) 60%, transparent); }
@@ -199,9 +203,9 @@ body { overflow-x: clip; transition: background-color .6s ease; }
 .page-header h1 { color: var(--ink-strong); font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: .2em; }
 .category-card { background: linear-gradient(160deg, color-mix(in srgb, var(--paper-light) 94%, transparent), color-mix(in srgb, var(--paper-deep) 60%, transparent)); transition: transform .5s var(--ease-out), border-color .3s, box-shadow .5s; }
 .category-card::after { font-size: 11rem; right: -4px; bottom: -40px; transition: color .4s, transform .6s var(--ease-out); }
-.category-card:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(50, 42, 30, .14); }
-.category-card:hover::after { color: rgba(159, 47, 36, .14); transform: scale(1.06) rotate(-3deg); }
-.poem-card:hover { box-shadow: 0 14px 34px rgba(50, 42, 30, .12); }
+@media (hover: hover) { .category-card:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(50, 42, 30, .14); } }
+@media (hover: hover) { .category-card:hover::after { color: rgba(159, 47, 36, .14); transform: scale(1.06) rotate(-3deg); } }
+@media (hover: hover) { .poem-card:hover { box-shadow: 0 14px 34px rgba(50, 42, 30, .12); } }
 .search-box { border-radius: 40px; padding: 15px 24px; background: color-mix(in srgb, var(--paper-light) 92%, transparent); box-shadow: 0 12px 34px rgba(50, 42, 30, .1); }
 .search-box:focus-within { box-shadow: 0 12px 34px rgba(50, 42, 30, .12), 0 0 0 4px var(--vermilion-wash); }
 
@@ -229,7 +233,7 @@ html[data-time="night"] .btn-outline, html[data-time="night"] .music-toggle, htm
 html[data-time="night"] .logo-seal { box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(226, 114, 95, .3); }
 html[data-time="night"] .site-footer::before { background: var(--paper); }
 html[data-time="night"] .home-poem-index, html[data-time="night"] .poem-index { color: var(--ink-muted); }
-html[data-time="night"] .home-poem-link:hover { background: linear-gradient(90deg, rgba(226, 114, 95, .12), transparent 82%); }
+@media (hover: hover) { html[data-time="night"] .home-poem-link:hover { background: linear-gradient(90deg, rgba(226, 114, 95, .12), transparent 82%); } }
 html[data-time="night"] .home-cat-group::before, html[data-time="night"] .category-card::after { color: rgba(226, 114, 95, .08); }
 html[data-time="night"] .section-mark, html[data-time="night"] .category-glyph { box-shadow: none; }
 html[data-time="night"] input { color: var(--ink); }
@@ -240,8 +244,8 @@ html[data-time="night"] .unroll-paper::after { opacity: .25; filter: invert(1); 
 html[data-time="night"] .daily-seal { box-shadow: none; }
 html[data-time="night"] .poem-line { color: #f1e8cf; text-shadow: 0 0 12px rgba(212, 178, 122, .12); }
 html[data-time="night"] .ruby-text rt, html[data-time="night"] .poem-title-row h1 .ruby-text rt { color: #d4b27a; }
-html[data-time="night"] .poem-body .ruby-unit:hover { color: #fff; }
-html[data-time="night"] .poem-body .ruby-unit:hover rt { color: #f0cf92; }
+@media (hover: hover) { html[data-time="night"] .poem-body .ruby-unit:hover { color: #fff; } }
+@media (hover: hover) { html[data-time="night"] .poem-body .ruby-unit:hover rt { color: #f0cf92; } }
 html[data-time="night"] .page-turn { color: var(--ink-soft); background: var(--paper-light); border-color: var(--line-strong); }
 html[data-time="night"] .toast { background: rgba(236, 227, 203, .95); color: #10161a; }
 
@@ -251,7 +255,7 @@ html[data-time="night"] .toast { background: rgba(236, 227, 203, .95); color: #1
 @media (max-width: 860px) {
   .realms-row { flex-direction: column; }
   .realm { flex: none; min-height: 0; padding: 44px 26px 36px; }
-  .realm:hover { flex-grow: 1; }
+  @media (hover: hover) { .realm:hover { flex-grow: 1; } }
   .realm-glyph { font-size: 5.6rem; }
 }
 @media (max-width: 720px) {
