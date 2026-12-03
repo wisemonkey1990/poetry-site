@@ -345,6 +345,11 @@ html[data-time="night"] .stage .btn-outline { border-color: rgba(241, 231, 201, 
 
 .stage-time { position: absolute; z-index: 5; right: max(24px, calc(5vw - 6px)); bottom: 5%; display: flex; gap: 4px; padding: 4px; border: 1px solid color-mix(in srgb, var(--stage-ink) 16%, transparent); border-radius: 30px; background: color-mix(in srgb, var(--sky-1) 55%, transparent); backdrop-filter: blur(8px); animation: rise 1s var(--ease-out) 2.2s backwards; }
 .stage-time button { width: 32px; height: 32px; border-radius: 50%; color: var(--stage-soft); font-family: var(--font-brush); font-size: 1rem; transition: color .3s, background .3s; }
+/* 放在页眉里时：与音乐、昼夜按钮同一排 */
+.header-inner > .stage-time { position: static; flex: 0 0 auto; margin-left: 8px; padding: 2px; animation: none; border-color: var(--line-strong); background: color-mix(in srgb, var(--paper-light) 60%, transparent); backdrop-filter: none; }
+.header-inner > .stage-time button { width: 32px; height: 32px; color: var(--ink-soft); }
+.header-inner > .stage-time button:hover { color: var(--vermilion); }
+.header-inner > .stage-time button[aria-pressed="true"] { color: #fff7ea; }
 .stage-time button:hover { color: var(--vermilion); }
 .stage-time button[aria-pressed="true"] { color: #fff7ea; background: var(--vermilion); }
 .stage-cue { position: absolute; z-index: 5; left: 50%; bottom: 5%; translate: -50% 0; display: flex; align-items: flex-start; gap: 14px; color: var(--stage-ink); animation: rise 1s var(--ease-out) 2.4s backwards; }
@@ -367,7 +372,7 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
 @media (max-width: 720px) { .unroll { margin-top: 40px; } }
 
 /* 宽屏首页：导航收成右侧一条竖栏（屏幕太矮时放不下，回退到顶部页眉） */
-@media (min-width: 1100px) and (min-height: 780px) {
+@media (min-width: 1100px) and (min-height: 900px) {
   .app-shell:has(.stage) { --rail: 78px; }
   .app-shell:has(.stage) .site-header {
     position: fixed; inset: 0 0 0 auto; width: var(--rail); border-bottom: 0; border-left: 1px solid color-mix(in srgb, var(--stage-ink) 14%, transparent);
@@ -382,6 +387,7 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
   .app-shell:has(.stage) .nav-link:hover::after { height: 26px; }
   .app-shell:has(.stage) .theme-toggle { margin: 0; }
   .app-shell:has(.stage) .music-toggle { margin: 0 0 12px; }
+  .app-shell:has(.stage) .header-inner > .stage-time { flex-direction: column; margin: 0 0 14px; border-radius: 20px; }
   .app-shell:has(.stage) .site-main { padding-right: var(--rail); }
   .app-shell:has(.stage) .stage { width: calc(100vw - var(--rail)); margin-left: calc(50% - 50vw + var(--rail) / 2); margin-top: 0; }
   .app-shell:has(.stage) .site-footer { padding-right: var(--rail); }
@@ -414,7 +420,7 @@ html[data-time="night"] .drift b:nth-child(n) { top: auto; bottom: calc(8% + var
   .stage-peaks { -webkit-mask-size: auto 74% !important; mask-size: auto 74% !important; -webkit-mask-position: 14% 72% !important; mask-position: 14% 72% !important; }
   .stage-near { -webkit-mask-size: auto 46% !important; mask-size: auto 46% !important; -webkit-mask-position: 44% 100% !important; mask-position: 44% 100% !important; }
   .stage-mist-a { bottom: 30%; }
-  .stage-orb { left: 9%; top: 15%; width: 78px; }
+  .stage-orb { left: 9%; top: max(15%, 128px); width: 78px; }
   .stage-birds { left: 30%; top: 22%; width: 74px; }
   .stage-title { right: 5vw; top: 88px; font-size: clamp(6.6rem, 35vw, 9.5rem); }
   .stage-sub { right: auto; left: calc(100vw - 5vw - clamp(6.6rem, 35vw, 9.5rem) - 2.6em); top: 104px; font-size: .9rem; }
@@ -551,3 +557,7 @@ html[data-time="night"] .scroll-entry { background: linear-gradient(180deg, #182
   .scroll-entry-art { grid-column: 1 / -1; margin: 0 -12px; }
   .scroll-entry-seal { width: 46px; height: 46px; font-size: 1.3rem; }
 }
+
+/* 页眉里多了音乐、时辰按钮：中等宽度下导航不换行，副标题让位 */
+.site-nav .nav-link { white-space: nowrap; }
+@media (max-width: 900px) { .logo-note { display: none; } }
