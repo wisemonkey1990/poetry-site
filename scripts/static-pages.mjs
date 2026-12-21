@@ -84,8 +84,9 @@ export function renderRoutePage(template, { title, description, url = null, imag
 /** 预渲染的诗篇正文（语义化，供首屏与爬虫）；SPA 启动后会替换为完整阅读页 */
 export function buildPoemBody(poem) {
   const lines = (Array.isArray(poem.content) ? poem.content : []).map((line) => `<p>${escapeHtml(line)}</p>`).join("");
-  const section = (heading, text) => (text ? `<section><h2>${heading}</h2><p>${escapeHtml(text)}</p></section>` : "");
-  return `<main class="prerender"><article><header><p class="prerender-meta">${escapeHtml(poem.chapter)} · ${escapeHtml(poem.section)}</p><h1>${escapeHtml(poem.title)}</h1></header><div class="prerender-lines">${lines}</div>${section("注释", poem.annotation)}${section("今译", poem.translation)}</article><nav><a href="/">诗三百</a> · <a href="/${categoryPath(poem.chapter)}">${escapeHtml(poem.chapter)}</a></nav></main>`;
+  const section = (heading, text) => (text ? `<section><h2>${heading}</h2>${String(text).split(/\r?\n/).filter(Boolean).map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</section>` : "");
+  const gist = poem.commentary ? [poem.commentary.gist, poem.commentary.mao && `《毛诗序》：${poem.commentary.mao}`, ...(poem.commentary.legacy ?? [])].filter(Boolean).join("\n") : "";
+  return `<main class="prerender"><article><header><p class="prerender-meta">${escapeHtml(poem.chapter)} · ${escapeHtml(poem.section)}</p><h1>${escapeHtml(poem.title)}</h1></header><div class="prerender-lines">${lines}</div>${section("诗旨", gist)}${section("注释", poem.annotation)}${section("今译", poem.translation)}</article><nav><a href="/">诗三百</a> · <a href="/${categoryPath(poem.chapter)}">${escapeHtml(poem.chapter)}</a></nav></main>`;
 }
 
 export function buildPoemJsonLd(poem, siteUrl) {
@@ -127,7 +128,7 @@ export function buildPoemPage(template, poem, { siteUrl = "", image = null } = {
 export function buildSitemap(siteUrl, poems, lastmod, categories = []) {
   const base = normalizeSiteUrl(siteUrl);
   if (!base) return null;
-  const urls = [base, `${base}browse`, ...categories.map((cat) => `${base}${categoryPath(cat.key)}`), ...poems.map((poem) => `${base}${poemPath(poem.id)}`)];
+  const urls = [base, `${base}browse`, `${base}scroll`, ...categories.map((cat) => `${base}${categoryPath(cat.key)}`), ...poems.map((poem) => `${base}${poemPath(poem.id)}`)];
   const mod = lastmod ? `<lastmod>${escapeHtml(lastmod)}</lastmod>` : "";
   const items = urls.map((url) => `  <url><loc>${escapeHtml(url)}</loc>${mod}</url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</urlset>\n`;

@@ -2,6 +2,10 @@ import "@fontsource/noto-serif-sc/400.css";
 import "@fontsource/noto-serif-sc/600.css";
 import "./styles/base.css";
 import "./styles/components.css";
+import "./styles/redesign.css";
+import "./styles/ink.css";
+import "./styles/song.css";
+import { applyAmbience } from "./utils/ambience.js";
 import { route, initRouter, onRouteChange, navigate, setNotFound } from "./router.js";
 import { initializeAuth, onAuthChange } from "./services/auth.js";
 import { trackPageView } from "./services/analytics.js";
@@ -10,11 +14,13 @@ import { updateNav } from "./components/app-shell.js";
 import { resetSeo } from "./utils/seo.js";
 import { initErrorReporting, reportError } from "./services/error-reporting.js";
 
+applyAmbience();
 initErrorReporting();
 window.addEventListener("shijing:route-error", (event) => reportError(event.detail, "route"));
 const pages = {
   home: () => import("./pages/home.js"), browse: () => import("./pages/browse.js"),
   detail: () => import("./pages/detail.js"), search: () => import("./pages/search.js"),
+  scroll: () => import("./pages/scroll.js"),
   favorites: () => import("./pages/favorites.js"), auth: () => import("./pages/auth.js"),
   profile: () => import("./pages/profile.js"), adminLogin: () => import("./pages/admin/login.js"),
   adminDashboard: () => import("./pages/admin/dashboard.js"),
@@ -24,11 +30,24 @@ const pages = {
 };
 const lazy = (loader, exportName) => async (...args) => (await loader())[exportName](...args);
 
+// 手指按到（或鼠标移到）诗篇链接上就开始下载那一首，松手时数据多半已经到了
+const prefetched = new Set();
+const prefetchFromEvent = (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a[href^="/poem/"]') : null;
+  const id = link?.getAttribute("href")?.match(/^\/poem\/(\d+)$/)?.[1];
+  if (!id || prefetched.has(id)) return;
+  prefetched.add(id);
+  pages.detail().then((m) => m.prefetchPoem(id)).catch(() => prefetched.delete(id));
+};
+document.addEventListener("pointerdown", prefetchFromEvent, { passive: true });
+document.addEventListener("mouseover", prefetchFromEvent, { passive: true });
+
 route("/", lazy(pages.home, "renderHome"));
 route("/browse", lazy(pages.browse, "renderBrowse"));
 route("/browse/:category", lazy(pages.browse, "renderCategory"));
 route("/poem/:id", lazy(pages.detail, "renderDetail"));
 route("/search", lazy(pages.search, "renderSearch"));
+route("/scroll", lazy(pages.scroll, "renderScroll"));
 route("/favorites", lazy(pages.favorites, "renderFavorites"));
 route("/auth", lazy(pages.auth, "renderAuth"));
 route("/profile", lazy(pages.profile, "renderProfile"));

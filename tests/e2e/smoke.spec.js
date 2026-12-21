@@ -54,6 +54,39 @@ test("诗篇页：预渲染内容、拼音/竖排/繁体切换", async ({ page, 
   expect(errors).toEqual([]);
 });
 
+test("点字看注：有注释的字点开小笺，Esc 收起", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/poem/129");
+  const first = page.locator("#poemBody .ruby-unit.note-head").first();
+  await expect(first).toBeVisible();
+  await first.click();
+  const pop = page.locator("#notePop");
+  await expect(pop).toBeVisible();
+  await expect(pop).toContainText("芦苇");
+  await page.keyboard.press("Escape");
+  await expect(pop).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test("宋画：鹿鸣配马和之原画与高宗手书，点开细看，Esc 收起", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/poem/161");
+  const painting = page.locator(".art-painting img");
+  await expect(painting).toHaveAttribute("alt", /马和之/);
+  await expect(page.locator(".art-painting figcaption")).toContainText("鹿鸣之什图");
+  await page.locator(".art-painting .art-open").click();
+  const viewer = page.getByRole("dialog", { name: /马和之/ });
+  await expect(viewer).toBeVisible();
+  await viewer.getByRole("button", { name: "高宗书" }).click();
+  await expect(viewer.locator(".av-img")).toHaveAttribute("src", /161-text\.webp$/);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  // 没有宋画的诗配一幅立轴
+  await page.goto("/poem/129");
+  await expect(page.locator(".is-hanging figcaption")).toContainText("林良");
+  expect(errors).toEqual([]);
+});
+
 test("翻篇与浏览器前进后退", async ({ page }) => {
   await page.goto("/poem/1");
   await page.locator(".poem-nav a", { hasText: "下一篇" }).click();
@@ -101,7 +134,7 @@ test("搜索到诗篇并打开", async ({ page }) => {
 });
 
 test("页面里没有被转义成文字的标签", async ({ page }) => {
-  for (const path of ["/", "/browse", "/browse/国风", "/poem/1", "/search?q=关关"]) {
+  for (const path of ["/", "/browse", "/browse/国风", "/poem/1", "/scroll", "/search?q=关关"]) {
     await page.goto(path);
     await page.locator(".site-main .container").first().waitFor();
     await expect(page.locator(".loading")).toHaveCount(0);
@@ -114,6 +147,23 @@ test("页面里没有被转义成文字的标签", async ({ page }) => {
 test("篇章页列出全部诗篇", async ({ page }) => {
   await page.goto("/browse/小雅");
   await expect(page.locator(".poem-list-item")).toHaveCount(74);
+});
+
+test("长卷：三百零五篇题在一卷上，点篇名展读", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  await page.locator(".scroll-entry").click();
+  await expect(page).toHaveURL(/\/scroll$/);
+  await expect(page).toHaveTitle(/长卷/);
+  await expect(page.locator(".hs-poems a")).toHaveCount(305);
+  await expect(page.locator(".hs-section")).toHaveCount(30);
+  // 点缩略条「颂」跳到周颂开头，再点篇名打开
+  await page.locator('#hsMini button[data-group="颂"]').click();
+  const link = page.locator('.hs-poems a[href="/poem/266"]');
+  await expect(link).toBeInViewport({ timeout: 5_000 });
+  await link.click();
+  await expect(page).toHaveTitle(/清庙/);
+  expect(errors).toEqual([]);
 });
 
 test("不存在的地址返回 404 并显示提示", async ({ page }) => {
@@ -133,6 +183,8 @@ test("分享卡与 PDF 下载", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
+  // 手机上 PDF 收在工具栏的「更多」里
+  if (!(await page.locator("#pdfBtn").isVisible())) await page.locator("#dockMore").click();
   await page.locator("#pdfBtn").click();
   await expect(page.getByRole("dialog")).toBeVisible();
   const download = page.waitForEvent("download", { timeout: 20_000 });
@@ -146,7 +198,7 @@ test("分享卡与 PDF 下载", async ({ page }) => {
 test("手机窄屏不出现横向滚动", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "只测手机");
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ["/", "/poem/300", "/browse/国风", "/search"]) {
+  for (const path of ["/", "/poem/300", "/browse/国风", "/search", "/scroll"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -175,4 +227,28 @@ test("网页应用清单与主屏图标", async ({ request }) => {
   expect(icons.map((icon) => icon.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
   for (const icon of icons) expect((await request.get(icon.src)).ok()).toBe(true);
   expect((await request.get("/icons/apple-touch-icon.png")).ok()).toBe(true);
+});
+
+test("诗旨：阅读页讲这首诗说什么、《毛诗序》怎么读、后世怎样流传", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/poem/167");
+  const gist = page.getByRole("region", { name: "诗旨" });
+  await expect(gist).toBeVisible();
+  await expect(gist).toContainText("戍边的士兵");
+  await expect(gist.locator("blockquote")).toContainText("《采薇》，遣戍役也。");
+  await expect(gist.locator(".gist-legacy li").first()).toContainText("杨柳依依");
+  expect(errors).toEqual([]);
+});
+
+test("画中寻诗：指向画上的朱点，对应的诗句亮起；指向诗句，画里那一处亮起", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/poem/161");
+  const deer = page.getByRole("button", { name: "画中的鹿群：呦呦鹿鸣" });
+  await expect(deer).toBeVisible();
+  await deer.click();
+  await expect(page.locator(".ruby-unit.scene-on")).toHaveCount(12);
+  await expect(page.locator('.art-zone[data-zone="0"]')).toHaveClass(/on/);
+  await page.locator('.ruby-unit[data-scene="1"]').first().dispatchEvent("pointerover");
+  await expect(page.locator('.art-spot[data-spot="1"]')).toHaveClass(/on/);
+  expect(errors).toEqual([]);
 });
