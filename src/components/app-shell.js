@@ -28,6 +28,9 @@ function initializeShell() {
             <span class="logo-copy"><span class="logo-text">诗三百</span><span class="logo-note">THE BOOK OF SONGS</span></span>
           </a>
           <nav class="site-nav" id="siteNav" aria-label="主导航"></nav>
+          <button type="button" class="music-toggle" id="musicToggle" aria-label="播放背景音乐" aria-pressed="false" title="播放背景音乐">
+            <span class="music-disc" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
           <button type="button" class="theme-toggle" id="themeToggle" aria-label="夜读模式" aria-pressed="false" title="昼夜切换"><span class="theme-glyph" aria-hidden="true"></span></button>
           <button class="menu-toggle" aria-label="展开菜单" aria-expanded="false" id="menuToggle">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>

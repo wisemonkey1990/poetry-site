@@ -23,7 +23,7 @@ html[data-time="night"] {
 .poem-art figure { margin: 0; }
 .art-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .art-open img { display: block; width: 100%; height: auto; }
-.art-frame figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: 10px; color: var(--ink-muted); font-size: .76rem; letter-spacing: .12em; line-height: 1.6; }
+.art-frame figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: 10px; color: var(--ink-soft); font-size: .76rem; letter-spacing: .12em; line-height: 1.6; }
 .art-frame figcaption b { color: var(--ink-soft); font-weight: 500; }
 .art-note { margin: 0; color: var(--ink-muted); font-size: .78rem; letter-spacing: .1em; line-height: 1.9; }
 
@@ -33,7 +33,8 @@ html[data-time="night"] {
   box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 0 0 1px rgba(80, 60, 30, .18), 0 18px 40px rgba(40, 28, 12, .22);
   transition: transform .5s var(--ease-out), box-shadow .5s;
 }
-.art-painting .art-open:hover, .art-hand .art-open:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 0 0 1px rgba(80, 60, 30, .22), 0 26px 54px rgba(40, 28, 12, .28); }
+@media (hover: hover) { .art-painting .art-open:hover, .art-hand .art-open:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 0 0 1px rgba(80, 60, 30, .22), 0 26px 54px rgba(40, 28, 12, .28); }
+}
 .art-open:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 4px; }
 
 /* 立轴：天头地头、轴头 */
@@ -75,7 +76,7 @@ html[data-time="night"] {
     width: 100%; height: clamp(170px, 46vw, 260px); object-fit: cover; object-position: center 38%;
     -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent);
   }
-  .poem-art.is-hanging figcaption { justify-content: flex-end; margin-top: -26px; position: relative; padding: 0 4px; font-size: .7rem; }
+  .poem-art.is-hanging figcaption { justify-content: flex-end; margin-top: -26px; position: relative; padding: 0 4px; font-size: .7rem; color: var(--ink-soft); text-shadow: 0 0 6px var(--paper-light), 0 0 2px var(--paper-light); }
   .poem-art.is-hanging figcaption span { display: none; }
 }
 html[data-time="night"] .poem-art img { filter: brightness(.86) contrast(1.04) saturate(.92); }
@@ -99,7 +100,8 @@ html[data-time="night"] .art-painting .art-open, html[data-time="night"] .art-ha
 .av-tab, .av-btn { min-width: 40px; height: 36px; padding: 0 12px; border: 1px solid rgba(233, 223, 200, .25); border-radius: 18px; color: #e9dfc8; background: rgba(255, 255, 255, .04); font-size: .82rem; letter-spacing: .12em; }
 .av-btn { font-size: 1.1rem; padding: 0; width: 40px; }
 .av-tab[aria-pressed="true"] { border-color: #c9a46a; color: #1a140d; background: #d9b98a; }
-.av-tab:hover, .av-btn:hover { border-color: rgba(233, 223, 200, .6); }
+@media (hover: hover) { .av-tab:hover, .av-btn:hover { border-color: rgba(233, 223, 200, .6); }
+}
 
 /* ---------- 首页开卷：北宋屈鼎《夏山图》 ---------- */
 .stage-painting {
@@ -115,7 +117,7 @@ html[data-time="dusk"] .stage-painting { filter: sepia(.35) brightness(1.08) con
 html[data-time="night"] .stage-painting { mix-blend-mode: normal; filter: brightness(.42) contrast(1.15) saturate(.7) hue-rotate(-12deg); }
 @keyframes heroPan { from { background-position: 18% 100%; } to { background-position: 62% 100%; } }
 @keyframes paintingIn { from { opacity: 0; filter: blur(6px) brightness(1.5); } }
-.stage-painting-credit { position: absolute; z-index: 4; right: calc(var(--rail, 0px) + 18px); bottom: 14px; margin: 0; color: var(--stage-soft); font-size: .7rem; letter-spacing: .14em; opacity: .75; }
+.stage-painting-credit { position: absolute; z-index: 4; right: calc(var(--rail, 0px) + 18px); bottom: 14px; margin: 0; color: var(--stage-ink); font-size: .7rem; letter-spacing: .14em; text-shadow: 0 0 6px color-mix(in srgb, var(--sky-2) 85%, transparent), 0 0 2px color-mix(in srgb, var(--sky-2) 90%, transparent); }
 .stage-painting-credit a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
 @media (max-width: 899.98px) {
   .stage-painting { height: 74%; background-position: 34% 100%; animation: heroPanM 60s ease-in-out infinite alternate, paintingIn 2.6s ease-out .1s backwards; }
@@ -144,7 +146,8 @@ html:not([data-time="night"]) .stage:has(.stage-painting) .stage-orb { width: cl
 .song-intro { max-width: 640px; margin: 16px 0 0; color: rgba(239, 228, 203, .72); font-size: .92rem; line-height: 2; }
 .song-nav { position: absolute; right: 0; bottom: 0; display: flex; gap: 10px; }
 .song-arrow { width: 44px; height: 44px; border: 1px solid rgba(239, 228, 203, .28); border-radius: 50%; color: #efe4cb; font-size: 1.3rem; transition: border-color .3s, background .3s; }
-.song-arrow:hover { border-color: #d9b98a; background: rgba(217, 185, 138, .12); }
+@media (hover: hover) { .song-arrow:hover { border-color: #d9b98a; background: rgba(217, 185, 138, .12); }
+}
 .song-track {
   display: flex; gap: 34px; overflow-x: auto; padding: 14px max(20px, calc(50vw - 540px)) 30px; scroll-padding-inline: max(20px, calc(50vw - 540px)); scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain;
 }
@@ -154,11 +157,15 @@ html:not([data-time="night"]) .stage:has(.stage-painting) .stage-orb { width: cl
 .song-card-art { position: relative; display: block; height: clamp(200px, 26vw, 300px); padding: 8px; background: #d8c9a8; box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 30px 50px rgba(0, 0, 0, .55); transition: transform .6s var(--ease-out), box-shadow .6s; }
 .song-card-art::after { content: ""; position: absolute; inset: -30px -20px auto; height: 60px; background: radial-gradient(ellipse at center, rgba(255, 226, 170, .2), transparent 70%); opacity: 0; transition: opacity .6s; pointer-events: none; }
 .song-card-art img { display: block; width: auto; height: 100%; }
-.song-card:hover .song-card-art, .song-card:focus-visible .song-card-art { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 40px 70px rgba(0, 0, 0, .65); }
-.song-card:hover .song-card-art::after { opacity: 1; }
+.song-card:focus-visible .song-card-art { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 40px 70px rgba(0, 0, 0, .65); }
+@media (hover: hover) { .song-card:hover .song-card-art { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 40px 70px rgba(0, 0, 0, .65); }
+}
+@media (hover: hover) { .song-card:hover .song-card-art::after { opacity: 1; }
+}
 .song-card-text { display: flex; align-items: baseline; gap: 14px; padding-left: 2px; }
 .song-card-title { color: #f4ead2; font-family: var(--font-brush); font-size: 1.7rem; font-weight: 400; letter-spacing: .14em; transition: color .3s; }
-.song-card:hover .song-card-title { color: #e6a98a; }
+@media (hover: hover) { .song-card:hover .song-card-title { color: #e6a98a; }
+}
 .song-card-meta { color: rgba(239, 228, 203, .55); font-size: .76rem; letter-spacing: .18em; }
 @media (max-width: 720px) {
   .song-gallery { margin: 60px 0 80px calc(50% - 50vw); padding: 56px 0 44px; }
@@ -200,7 +207,8 @@ html[data-time="night"] .poem-gist { box-shadow: none; }
 
 /* 画中寻诗：画上的朱点对应诗句，互相指认 */
 .art-canvas { position: relative; }
-.art-painting .art-open:hover { transform: none; }
+@media (hover: hover) { .art-painting .art-open:hover { transform: none; }
+}
 .art-spots { position: absolute; inset: 9px; pointer-events: none; }
 .art-zone { position: absolute; border: 1.5px solid color-mix(in srgb, var(--vermilion) 80%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--vermilion) 10%, transparent); box-shadow: 0 0 0 1px rgba(255, 250, 240, .5), 0 0 24px rgba(194, 58, 43, .25); opacity: 0; transition: opacity .35s; }
 .art-zone.on { opacity: 1; }
@@ -210,10 +218,14 @@ html[data-time="night"] .poem-gist { box-shadow: none; }
 .art-spot:nth-of-type(2n)::after { animation-delay: .9s; }
 .art-spot:nth-of-type(3n)::after { animation-delay: 1.7s; }
 @keyframes spotPulse { 0% { opacity: .9; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(1.7); } }
-.art-spot:hover::before, .art-spot.on::before, .art-spot:focus-visible::before { transform: scale(1.25); }
+.art-spot.on::before, .art-spot:focus-visible::before { transform: scale(1.25); }
+@media (hover: hover) { .art-spot:hover::before { transform: scale(1.25); }
+}
 .art-spot:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
 .art-spot-tag { position: absolute; left: 50%; bottom: calc(100% + 4px); padding: 3px 9px; border-radius: 2px; background: rgba(28, 20, 12, .86); color: #f6ecd8; font-size: .74rem; letter-spacing: .14em; white-space: nowrap; opacity: 0; translate: -50% 4px; transition: opacity .2s, translate .2s; pointer-events: none; }
-.art-spot.on .art-spot-tag, .art-spot:hover .art-spot-tag, .art-spot:focus-visible .art-spot-tag { opacity: 1; translate: -50% 0; }
+.art-spot.on .art-spot-tag, .art-spot:focus-visible .art-spot-tag { opacity: 1; translate: -50% 0; }
+@media (hover: hover) { .art-spot:hover .art-spot-tag { opacity: 1; translate: -50% 0; }
+}
 .ruby-unit[data-scene] { transition: background-color .3s, color .3s; }
 .ruby-unit.scene-on { border-radius: 3px; background: color-mix(in srgb, var(--vermilion) 16%, transparent); color: var(--vermilion); }
 @media (prefers-reduced-motion: reduce) { .art-spot::after { animation: none; } }
