@@ -148,13 +148,30 @@ export function renderHome() {
 function setupTimeSwitch() {
   const group = document.querySelector(".stage-time");
   const sync = () => group?.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.time === currentTime())));
-  group?.addEventListener("click", (event) => {
+  const onClick = (event) => {
     const button = event.target instanceof Element ? event.target.closest("button[data-time]") : null;
     if (button instanceof HTMLElement && button.dataset.time) setTime(button.dataset.time);
-  });
+  };
+  group?.addEventListener("click", onClick);
+  // 宽屏（≥1024）：时辰切换放进页眉，与音乐、昼夜按钮并排；窄屏页眉放不下，留在山水舞台上（CSS 按尺寸分档定位）
+  const wide = window.matchMedia("(min-width: 1024px)");
+  const stage = group?.parentElement;
+  const place = () => {
+    if (!group) return;
+    const music = document.getElementById("musicToggle");
+    if (wide.matches && music?.parentElement) music.parentElement.insertBefore(group, music);
+    else stage?.append(group);
+  };
+  place();
+  wide.addEventListener("change", place);
   window.addEventListener("shijing:ambience", sync);
   sync();
-  return () => window.removeEventListener("shijing:ambience", sync);
+  return () => {
+    wide.removeEventListener("change", place);
+    window.removeEventListener("shijing:ambience", sync);
+    group?.removeEventListener("click", onClick);
+    group?.remove(); // 页眉在各页面间共用，离开首页时把它从页眉拿走
+  };
 }
 
 function observeReveal() {
